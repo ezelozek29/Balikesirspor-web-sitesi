@@ -1,0 +1,39 @@
+@model List<Sponsor>
+@{ ViewData["Title"] = "Sponsorlar"; }
+
+<div class="yonetim-baslik">
+    <h1>Sponsorlar</h1>
+    <a class="dugme dugme--kirmizi" asp-action="Ekle">+ Yeni Sponsor</a>
+</div>
+
+<div class="kutu">
+    <table class="veri-tablo">
+        <thead><tr><th>Sıra</th><th>Ad</th><th>Seviye</th><th>Web</th><th>Durum</th><th class="sag">İşlem</th></tr></thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td class="ipucu">@s.SiraNo</td>
+                <td style="color:#fff">@s.Ad</td>
+                <td>
+                    @if (s.Seviye == SponsorSeviyesi.AnaSponsor) { <span class="rozet rozet--kirmizi">@s.SeviyeAdi</span> }
+                    else { <span class="rozet rozet--gri">@s.SeviyeAdi</span> }
+                </td>
+                <td class="ipucu">@s.WebUrl</td>
+                <td>
+                    @if (s.Aktif) { <span class="rozet rozet--yesil">Aktif</span> }
+                    else { <span class="rozet rozet--gri">Pasif</span> }
+                </td>
+                <td class="sag">
+                    <a class="mini" asp-action="Duzenle" asp-route-id="@s.Id">Düzenle</a>
+                    <form asp-action="Sil" asp-route-id="@s.Id" method="post" style="display:inline"
+                          data-onay="Bu sponsor silinsin mi?">
+                        @Html.AntiForgeryToken()
+                        <button class="mini">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

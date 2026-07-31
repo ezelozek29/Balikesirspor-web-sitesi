@@ -1,0 +1,18 @@
+@model GaleriOge
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{ ViewData["Title"] = "Galeri Öğesi"; }
+
+<div class="yonetim-baslik"><h1>Galeri Öğesi Ekle</h1></div>
+
+<div class="kutu"><div class="kutu-govde">
+    <form asp-action="Ekle" method="post" class="form-izgara">
+        @Html.AntiForgeryToken()
+        <partial name="_Form" model="Model" />
+        <div class="alan--tam">
+            <button class="dugme dugme--kirmizi">Kaydet</button>
+            <a asp-action="Index" class="mini" style="margin-left:.6rem">Vazgeç</a>
+        </div>
+    </form>
+</div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

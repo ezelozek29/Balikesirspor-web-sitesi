@@ -1,0 +1,454 @@
+@model AnasayfaViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+
+    // Görsel yoksa boş string döndüren küçük yardımcı
+    Func<string?, string> arka = u => string.IsNullOrWhiteSpace(u) ? "" : $"background-image:url('{u}')";
+}
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero" class="hero">
+    <div class="kapsayici">
+        <span class="hero-etiket">Resmî Web Sitesi · Kırmızı-Beyaz</span>
+        <h1>
+            BALIKESİR
+            <span class="ince">SPOR</span>
+        </h1>
+        <p>
+            Şehrin futbol sevdası bir asra yakın süredir aynı renklerin altında.
+            Haberler, kadro, fikstür ve puan durumu — hepsi tek sayfada.
+        </p>
+        <div class="hero-dugmeler">
+            <a href="#fikstur" class="dugme dugme--kirmizi">Fikstür →</a>
+            <a href="#haberler" class="dugme dugme--cizgi">Haberler</a>
+        </div>
+    </div>
+    <div class="kesfet"><span>Keşfet</span><i></i></div>
+</section>
+
+<!-- ═══════════════ KULÜP ═══════════════ -->
+<section id="kulup" class="bolum bolum--koyu">
+    <div class="kapsayici">
+        <div class="bolum-ust beliren">
+            <span class="etiket">Kulüp</span>
+            <h2 class="bolum-baslik">@(Model.Kulup?.Baslik ?? "Kırmızı-beyazlı yolculuk")</h2>
+        </div>
+
+        <div class="kulup-izgara">
+            <div class="kulup-metin beliren">
+                @if (Model.Kulup is not null)
+                {
+                    foreach (var p in Model.Kulup.Icerik.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        <p>@p</p>
+                    }
+                }
+                else
+                {
+                    <p class="bos-uyari">Bu metin yönetim panelindeki <strong>Sayfalar → kulup</strong> kaydından düzenlenir.</p>
+                }
+
+                @if (Model.Hakkimizda is not null)
+                {
+                    <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid var(--cizgi)">
+                        <span class="etiket">@Model.Hakkimizda.Baslik</span>
+                        @foreach (var p in Model.Hakkimizda.Icerik.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            <p>@p</p>
+                        }
+                    </div>
+                }
+            </div>
+
+            <aside class="baskan-karti beliren">
+                <div class="baskan-foto baskan-foto--bos">★</div>
+                <blockquote>
+                    "Bu şehrin çocukları için, tribündeki her ses için sözümüz var:
+                    Balıkesirspor'u yeniden yükselteceğiz."
+                </blockquote>
+                <cite>Kulüp Başkanı</cite>
+            </aside>
+        </div>
+
+        <div class="istatistikler beliren">
+            <div class="istatistik"><b>1966</b><span>Kuruluş Yılı</span></div>
+            <div class="istatistik"><b>15.800</b><span>Stat Kapasitesi</span></div>
+            <div class="istatistik"><b>@(Model.PuanTablosu.FirstOrDefault()?.Grup ?? "—")</b><span>Mücadele Ettiği Lig</span></div>
+            <div class="istatistik"><b>@(Model.PuanTablosu.FirstOrDefault(p => p.Takim.Ad == AnasayfaViewModel.KulupAdi)?.Puan.ToString() ?? "—")</b><span>Puan</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ TAKIM ═══════════════ -->
+<section id="takim" class="bolum">
+    <div class="kapsayici">
+        <div class="bolum-ust beliren">
+            <span class="etiket">Takım &amp; Kadro</span>
+            <h2 class="bolum-baslik">A Takımı</h2>
+            <p class="bolum-alt">Kırmızı-beyazlı formayı giyen kadromuz ve teknik ekibimiz.</p>
+        </div>
+
+        @if (!Model.Kadro.Any())
+        {
+            <p class="bos-uyari">Kadro bilgisi henüz girilmemiş.</p>
+        }
+        else
+        {
+            @* LINQ GroupBy: oyuncuları pozisyonlarına göre grupla *@
+            foreach (var grup in Model.Kadro.GroupBy(o => o.Pozisyon).OrderBy(g => g.Key.SiraNo))
+            {
+                <h3 class="pozisyon-baslik beliren">@grup.Key.Ad</h3>
+                <div class="oyuncu-izgara beliren">
+                    @foreach (var o in grup)
+                    {
+                        <article class="oyuncu">
+                            @if (o.FormaNo.HasValue)
+                            {
+                                <div class="oyuncu-no">@o.FormaNo</div>
+                            }
+                            <div class="oyuncu-gorsel" style="@arka(o.FotoUrl)">
+                                @if (string.IsNullOrWhiteSpace(o.FotoUrl)) { <span>⚽</span> }
+                            </div>
+                            <div class="oyuncu-bilgi">
+                                <strong>@o.TamAd</strong>
+                                <small>
+                                    @o.Pozisyon.Ad
+                                    @if (o.Yas.HasValue) { <text>· @o.Yas</text> }
+                                </small>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        }
+
+        @if (Model.TeknikEkip.Any())
+        {
+            <h3 class="pozisyon-baslik beliren">Teknik Ekip</h3>
+            <div class="ekip-izgara beliren">
+                @foreach (var t in Model.TeknikEkip)
+                {
+                    <div class="ekip-uye">
+                        <div class="ekip-foto" style="@arka(t.FotoUrl)">
+                            @if (string.IsNullOrWhiteSpace(t.FotoUrl)) { <span>◆</span> }
+                        </div>
+                        <strong>@t.TamAd</strong>
+                        <small>@t.Gorev</small>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- ═══════════════ FİKSTÜR ═══════════════ -->
+<section id="fikstur" class="bolum bolum--koyu">
+    <div class="kapsayici">
+        <div class="bolum-ust beliren">
+            <span class="etiket">Fikstür &amp; Sonuçlar</span>
+            <h2 class="bolum-baslik">Sahaya çıkıyoruz</h2>
+        </div>
+
+        <div class="fikstur-izgara">
+            <div class="beliren">
+                <h3 class="alt-baslik">Yaklaşan Maçlar</h3>
+                @if (!Model.GelecekMaclar.Any())
+                {
+                    <p class="bos-uyari">Planlanmış maç bilgisi yakında.</p>
+                }
+                @foreach (var m in Model.GelecekMaclar)
+                {
+                    <div class="mac">
+                        <div class="mac-tarih">
+                            <b>@m.Tarih.ToString("dd")</b>
+                            <span>@m.Tarih.ToString("MMM")</span>
+                        </div>
+                        <div class="mac-orta">
+                            <div class="mac-takimlar">
+                                @if (m.EvSahibi.Ad == AnasayfaViewModel.KulupAdi)
+                                { <em>@m.EvSahibi.Ad</em> } else { @m.EvSahibi.Ad }
+                                <span style="color:var(--metin-soluk)"> – </span>
+                                @if (m.Deplasman.Ad == AnasayfaViewModel.KulupAdi)
+                                { <em>@m.Deplasman.Ad</em> } else { @m.Deplasman.Ad }
+                            </div>
+                            <div class="mac-yer">@m.Stadyum @(m.Hafta.HasValue ? $"· {m.Hafta}. hafta" : "")</div>
+                        </div>
+                        <div class="mac-saat">@m.SaatMetni</div>
+                    </div>
+                }
+            </div>
+
+            <div class="beliren">
+                <h3 class="alt-baslik">Son Sonuçlar</h3>
+                @if (!Model.SonSonuclar.Any())
+                {
+                    <p class="bos-uyari">Sonuç bilgisi yakında.</p>
+                }
+                @foreach (var m in Model.SonSonuclar)
+                {
+                    <div class="mac">
+                        <div class="mac-tarih">
+                            <b>@m.Tarih.ToString("dd")</b>
+                            <span>@m.Tarih.ToString("MMM")</span>
+                        </div>
+                        <div class="mac-orta">
+                            <div class="mac-takimlar">
+                                @if (m.EvSahibi.Ad == AnasayfaViewModel.KulupAdi)
+                                { <em>@m.EvSahibi.Ad</em> } else { @m.EvSahibi.Ad }
+                                <span style="color:var(--metin-soluk)"> – </span>
+                                @if (m.Deplasman.Ad == AnasayfaViewModel.KulupAdi)
+                                { <em>@m.Deplasman.Ad</em> } else { @m.Deplasman.Ad }
+                            </div>
+                            <div class="mac-yer">@m.Stadyum</div>
+                        </div>
+                        <div class="mac-skor">@m.SkorMetni</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ PUAN DURUMU ═══════════════ -->
+<section id="puan" class="bolum">
+    <div class="kapsayici">
+        <div class="bolum-ust ust-satir beliren">
+            <div>
+                <span class="etiket">Lig</span>
+                <h2 class="bolum-baslik">Puan Durumu</h2>
+            </div>
+            @if (Model.PuanTablosu.Any())
+            {
+                <span class="ipucu">
+                    @Model.PuanTablosu.First().Grup · @Model.Sezon sezonu
+                </span>
+            }
+        </div>
+
+        @if (!Model.PuanTablosu.Any())
+        {
+            <p class="bos-uyari">Puan durumu henüz girilmemiş.</p>
+        }
+        else
+        {
+            <div class="puan-sarmal beliren">
+                <table class="puan-tablo">
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th>
+                            <th>M</th><th>A</th><th>Y</th><th>AV</th><th>P</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @{ var sira = 1; }
+                    @foreach (var s in Model.PuanTablosu)
+                    {
+                        <tr class="@(s.Takim.Ad == AnasayfaViewModel.KulupAdi ? "bizim-takim" : "")">
+                            <td class="sira">@sira</td>
+                            <td>@s.Takim.Ad</td>
+                            <td>@s.OynananMac</td>
+                            <td>@s.Galibiyet</td>
+                            <td>@s.Beraberlik</td>
+                            <td>@s.Maglubiyet</td>
+                            <td>@s.AtilanGol</td>
+                            <td>@s.YenilenGol</td>
+                            <td>@(s.Averaj > 0 ? "+" + s.Averaj : s.Averaj.ToString())</td>
+                            <td class="puan">@s.Puan</td>
+                        </tr>
+                        sira++;
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <div class="puan-aciklama">
+                <span><i style="background:var(--kirmizi)"></i>Balıkesirspor</span>
+                <span>O: Oynanan · G: Galibiyet · B: Beraberlik · M: Mağlubiyet · AV: Averaj · P: Puan</span>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- ═══════════════ HABERLER ═══════════════ -->
+<section id="haberler" class="bolum bolum--koyu">
+    <div class="kapsayici">
+        <div class="bolum-ust beliren">
+            <span class="etiket">Haberler</span>
+            <h2 class="bolum-baslik">Kulüpten son</h2>
+        </div>
+
+        @if (!Model.SonHaberler.Any())
+        {
+            <p class="bos-uyari">Henüz haber eklenmemiş.</p>
+        }
+        else
+        {
+            <div class="haber-izgara">
+                @foreach (var h in Model.SonHaberler)
+                {
+                    <article class="haber beliren">
+                        <div class="haber-gorsel" style="@arka(h.ResimUrl)">
+                            <span class="haber-kategori">@h.Kategori.Ad</span>
+                            @if (string.IsNullOrWhiteSpace(h.ResimUrl)) { <span>BS</span> }
+                        </div>
+                        <div class="haber-govde">
+                            <div class="haber-tarih">@h.YayinTarihi.ToString("dd MMMM yyyy")</div>
+                            <h3>@h.Baslik</h3>
+                            <p>@h.Ozet</p>
+                            <a class="oku" asp-controller="Home" asp-action="HaberDetay" asp-route-id="@h.Id">
+                                Devamını oku <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- ═══════════════ GALERİ ═══════════════ -->
+<section id="galeri" class="bolum">
+    <div class="kapsayici">
+        <div class="bolum-ust beliren">
+            <span class="etiket">Galeri</span>
+            <h2 class="bolum-baslik">Tribünden kareler</h2>
+        </div>
+
+        @if (!Model.Galeri.Any())
+        {
+            <p class="bos-uyari">Galeriye henüz içerik eklenmemiş.</p>
+        }
+        else
+        {
+            <div class="galeri-izgara beliren">
+                @foreach (var g in Model.Galeri)
+                {
+                    var gorsel = g.Tur == GaleriTuru.Video ? g.KapakUrl : g.DosyaUrl;
+                    <a class="galeri-oge" href="@g.DosyaUrl" target="_blank" style="@arka(gorsel)">
+                        @if (g.Tur == GaleriTuru.Video)
+                        {
+                            <span class="galeri-rozet">Video</span>
+                        }
+                        @if (string.IsNullOrWhiteSpace(gorsel))
+                        {
+                            <span style="opacity:.15;font-size:2rem">◼</span>
+                        }
+                        <b>@g.Baslik</b>
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- ═══════════════ SPONSORLAR ═══════════════ -->
+<section id="sponsorlar" class="bolum bolum--koyu">
+    <div class="kapsayici">
+        <div class="bolum-ust beliren">
+            <span class="etiket">Destekçilerimiz</span>
+            <h2 class="bolum-baslik">Sponsorlarımız</h2>
+        </div>
+
+        @if (!Model.Sponsorlar.Any())
+        {
+            <p class="bos-uyari">Sponsor bilgisi girilmemiş.</p>
+        }
+        else
+        {
+            @* Seviyeye göre gruplama: Ana Sponsor / Resmî Sponsor / Destekçi *@
+            foreach (var grup in Model.Sponsorlar.GroupBy(s => s.Seviye).OrderBy(g => g.Key))
+            {
+                <div class="sponsor-grup beliren">
+                    <div class="sponsor-etiket">@grup.First().SeviyeAdi</div>
+                    <div class="sponsor-izgara">
+                        @foreach (var s in grup)
+                        {
+                            <a class="sponsor @(s.Seviye == SponsorSeviyesi.AnaSponsor ? "sponsor--ana" : "")"
+                               href="@(string.IsNullOrWhiteSpace(s.WebUrl) ? "#" : s.WebUrl)" target="_blank">
+                                @if (string.IsNullOrWhiteSpace(s.LogoUrl))
+                                {
+                                    <span>@s.Ad</span>
+                                }
+                                else
+                                {
+                                    <img src="@s.LogoUrl" alt="@s.Ad" />
+                                }
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<!-- ═══════════════ İLETİŞİM ═══════════════ -->
+<section id="iletisim" class="bolum">
+    <div class="kapsayici">
+        <div class="bolum-ust beliren">
+            <span class="etiket">İletişim</span>
+            <h2 class="bolum-baslik">Bize ulaşın</h2>
+        </div>
+
+        <div class="iletisim-izgara">
+            <div class="beliren">
+                @if (Model.IletisimBilgi is not null)
+                {
+                    var satirlar = Model.IletisimBilgi.Icerik
+                        .Split('\n', StringSplitOptions.RemoveEmptyEntries);
+                    foreach (var satir in satirlar)
+                    {
+                        var parcalar = satir.Split(':', 2);
+                        <div class="iletisim-satir">
+                            <i>@(parcalar.Length == 2 ? parcalar[0].Trim().Substring(0, Math.Min(3, parcalar[0].Trim().Length)).ToUpper() : "•")</i>
+                            <div>
+                                <b>@(parcalar.Length == 2 ? parcalar[1].Trim() : satir.Trim())</b>
+                                @if (parcalar.Length == 2)
+                                {
+                                    <small>@parcalar[0].Trim()</small>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="bos-uyari">İletişim bilgileri yönetim panelinden girilir.</p>
+                }
+            </div>
+
+            <div class="beliren">
+                @if (TempData["MesajBasari"] is not null)
+                {
+                    <div class="bildirim bildirim--basari">@TempData["MesajBasari"]</div>
+                }
+                @if (TempData["MesajHata"] is not null)
+                {
+                    <div class="bildirim bildirim--hata">@TempData["MesajHata"]</div>
+                }
+
+                <form asp-controller="Home" asp-action="MesajGonder" method="post" class="form-izgara">
+                    @Html.AntiForgeryToken()
+                    <div class="alan">
+                        <label for="AdSoyad">Ad Soyad</label>
+                        <input id="AdSoyad" name="AdSoyad" maxlength="100" required />
+                    </div>
+                    <div class="alan">
+                        <label for="Email">E-posta</label>
+                        <input id="Email" name="Email" type="email" maxlength="150" required />
+                    </div>
+                    <div class="alan alan--tam">
+                        <label for="Konu">Konu</label>
+                        <input id="Konu" name="Konu" maxlength="200" />
+                    </div>
+                    <div class="alan alan--tam">
+                        <label for="Mesaj">Mesajınız</label>
+                        <textarea id="Mesaj" name="Mesaj" required></textarea>
+                    </div>
+                    <div class="alan--tam">
+                        <button type="submit" class="dugme dugme--kirmizi">Gönder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

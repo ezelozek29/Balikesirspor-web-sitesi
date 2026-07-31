@@ -1,0 +1,34 @@
+@{ ViewData["Title"] = "Panel"; }
+
+<div class="yonetim-baslik">
+    <h1>Yönetim Paneli</h1>
+    <a class="mini" href="/" target="_blank">Siteyi görüntüle ↗</a>
+</div>
+
+<div class="ozet-izgara">
+    <div class="ozet"><span>Haber</span><b>@ViewBag.HaberSayisi</b></div>
+    <div class="ozet"><span>Oyuncu</span><b>@ViewBag.OyuncuSayisi</b></div>
+    <div class="ozet"><span>Maç</span><b>@ViewBag.MacSayisi</b></div>
+    <div class="ozet"><span>Galeri</span><b>@ViewBag.GaleriSayisi</b></div>
+    <div class="ozet"><span>Sponsor</span><b>@ViewBag.SponsorSayisi</b></div>
+    <div class="ozet"><span>Okunmamış Mesaj</span><b>@ViewBag.OkunmamisMesaj</b></div>
+</div>
+
+<div class="kutu">
+    <div class="kutu-govde">
+        <h3 style="margin-top:0;color:#fff;font-size:1rem">Buradan neleri yönetebilirsin?</h3>
+        <ul style="color:var(--metin-soluk);font-size:.9rem;line-height:2;padding-left:1.1rem">
+            <li><strong style="color:#fff">Sayfa Metinleri</strong> — Kulüp ve Hakkımızda yazıları, iletişim bilgileri</li>
+            <li><strong style="color:#fff">Haberler</strong> — Kategori seçerek haber ekle, yayından kaldır</li>
+            <li><strong style="color:#fff">Oyuncular / Teknik Ekip</strong> — Kadro ve teknik heyet</li>
+            <li><strong style="color:#fff">Maçlar</strong> — Fikstür ve skor girişi</li>
+            <li><strong style="color:#fff">Puan Durumu</strong> — Averaj ve puan otomatik hesaplanır</li>
+        </ul>
+
+        <div class="bildirim bildirim--hata" style="margin:1.5rem 0 0">
+            <strong>Güvenlik notu:</strong> Bu panelde şu an giriş kontrolü yoktur —
+            adres bilen herkes erişebilir. Yayına almadan önce cookie authentication +
+            <code>[Authorize]</code> eklenmelidir.
+        </div>
+    </div>
+</div>

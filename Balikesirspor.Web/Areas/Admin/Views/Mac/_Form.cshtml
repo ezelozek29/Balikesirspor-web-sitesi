@@ -1,0 +1,38 @@
+@model Mac
+
+<div asp-validation-summary="ModelOnly" class="hata alan--tam"></div>
+
+<div class="alan">
+    <label asp-for="EvSahibiId">Ev Sahibi</label>
+    <select asp-for="EvSahibiId" asp-items="@(ViewBag.EvSahibiListe as SelectList)"></select>
+</div>
+<div class="alan">
+    <label asp-for="DeplasmanId">Deplasman</label>
+    <select asp-for="DeplasmanId" asp-items="@(ViewBag.DeplasmanListe as SelectList)"></select>
+</div>
+<div class="alan">
+    <label asp-for="Tarih">Tarih / Saat</label>
+    <input asp-for="Tarih" type="datetime-local" />
+</div>
+<div class="alan">
+    <label asp-for="Hafta">Hafta</label>
+    <input asp-for="Hafta" type="number" min="1" />
+</div>
+<div class="alan alan--tam">
+    <label asp-for="Stadyum">Stadyum</label>
+    <input asp-for="Stadyum" />
+</div>
+<div class="alan">
+    <label asp-for="EvSkor">Ev Sahibi Skor</label>
+    <input asp-for="EvSkor" type="number" min="0" />
+</div>
+<div class="alan">
+    <label asp-for="DeplasmanSkor">Deplasman Skor</label>
+    <input asp-for="DeplasmanSkor" type="number" min="0" />
+</div>
+<div class="alan alan--tam" style="flex-direction:row;align-items:center;gap:.6rem">
+    <input asp-for="Oynandi" type="checkbox" style="width:auto" />
+    <label asp-for="Oynandi" style="letter-spacing:normal;text-transform:none;font-size:.88rem;color:var(--metin)">
+        Maç oynandı (skor sitede gösterilsin)
+    </label>
+</div>

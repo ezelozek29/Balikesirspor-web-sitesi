@@ -1,0 +1,35 @@
+@model List<Haber>
+@{ ViewData["Title"] = "Haberler"; }
+
+<div class="yonetim-baslik">
+    <h1>Haberler</h1>
+    <a class="dugme dugme--kirmizi" asp-action="Ekle">+ Yeni Haber</a>
+</div>
+
+<div class="kutu">
+    <table class="veri-tablo">
+        <thead><tr><th>Başlık</th><th>Kategori</th><th>Tarih</th><th>Durum</th><th class="sag">İşlem</th></tr></thead>
+        <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td style="color:#fff">@h.Baslik</td>
+                <td class="ipucu">@h.Kategori.Ad</td>
+                <td class="ipucu">@h.YayinTarihi.ToString("dd.MM.yyyy")</td>
+                <td>
+                    @if (h.Aktif) { <span class="rozet rozet--yesil">Yayında</span> }
+                    else { <span class="rozet rozet--gri">Pasif</span> }
+                </td>
+                <td class="sag">
+                    <a class="mini" asp-action="Duzenle" asp-route-id="@h.Id">Düzenle</a>
+                    <form asp-action="Sil" asp-route-id="@h.Id" method="post" style="display:inline"
+                          data-onay="Bu haber silinsin mi?">
+                        @Html.AntiForgeryToken()
+                        <button class="mini">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

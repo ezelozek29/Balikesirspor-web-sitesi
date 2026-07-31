@@ -1,0 +1,48 @@
+@model List<PuanDurumu>
+@{ ViewData["Title"] = "Puan Durumu"; }
+
+<div class="yonetim-baslik">
+    <h1>Puan Durumu</h1>
+    <a class="dugme dugme--kirmizi" asp-action="Ekle">+ Yeni Satır</a>
+</div>
+
+<div class="kutu">
+    <table class="veri-tablo">
+        <thead>
+            <tr>
+                <th>#</th><th>Takım</th><th>Sezon</th><th>O</th><th>G</th><th>B</th>
+                <th>M</th><th>A</th><th>Y</th><th>AV</th><th>P</th><th class="sag">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+        @{ var i = 1; }
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td class="ipucu">@i</td>
+                <td style="color:#fff">@s.Takim.Ad</td>
+                <td class="ipucu">@s.Sezon</td>
+                <td>@s.OynananMac</td><td>@s.Galibiyet</td><td>@s.Beraberlik</td>
+                <td>@s.Maglubiyet</td><td>@s.AtilanGol</td><td>@s.YenilenGol</td>
+                <td style="color:var(--kirmizi)">@s.Averaj</td>
+                <td style="color:#fff;font-weight:700">@s.Puan</td>
+                <td class="sag">
+                    <a class="mini" asp-action="Duzenle" asp-route-id="@s.Id">Düzenle</a>
+                    <form asp-action="Sil" asp-route-id="@s.Id" method="post" style="display:inline"
+                          data-onay="Bu satır silinsin mi?">
+                        @Html.AntiForgeryToken()
+                        <button class="mini">Sil</button>
+                    </form>
+                </td>
+            </tr>
+            i++;
+        }
+        </tbody>
+    </table>
+</div>
+
+<p class="ipucu" style="margin-top:1rem">
+    <strong style="color:#fff">AV</strong> ve <strong style="color:#fff">P</strong> sütunları elle girilmez —
+    SQL Server'da <em>computed column</em> olarak tanımlıdır
+    (<code>Averaj = A − Y</code>, <code>Puan = G×3 + B</code>). Bu sayede tutarsız veri girmek imkânsızdır.
+</p>

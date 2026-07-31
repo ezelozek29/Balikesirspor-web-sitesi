@@ -1,0 +1,752 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balıkesirspor — Önizleme (gerçek veri)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* =====================================================================
+   BALIKESİRSPOR — TEMA
+   Referans tasarım dili: koyu sinematik zemin, büyük display tipografi,
+   kırmızı vurgu, bölüm etiketleri (eyebrow), kaydırma animasyonları.
+   ===================================================================== */
+
+:root {
+    --kirmizi:      #e4002b;
+    --kirmizi-koyu: #a80020;
+    --siyah:        #0a0b0d;
+    --koyu:         #101318;
+    --koyu-2:       #161a21;
+    --cizgi:        rgba(255,255,255,.10);
+    --metin:        #e8eaee;
+    --metin-soluk:  #9aa1ad;
+    --beyaz:        #ffffff;
+
+    --font-display: 'Archivo', 'Segoe UI', sans-serif;
+    --font-govde:   'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+}
+
+body {
+    margin: 0;
+    background: var(--siyah);
+    color: var(--metin);
+    font-family: var(--font-govde);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.kapsayici {
+    width: min(1240px, 100% - 3rem);
+    margin-inline: auto;
+}
+
+/* =====================  NAVBAR  ===================== */
+.ust-bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.1rem clamp(1.5rem, 4vw, 3rem);
+    transition: background .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom: 1px solid transparent;
+}
+.ust-bar.kaydi {
+    background: rgba(10,11,13,.92);
+    backdrop-filter: blur(14px);
+    padding-block: .7rem;
+    border-bottom-color: var(--cizgi);
+}
+
+.logo { display: flex; align-items: center; gap: .8rem; }
+.logo-isaret {
+    width: 42px; height: 42px; flex: none;
+    display: grid; place-items: center;
+    background: var(--kirmizi);
+    color: #fff; font-family: var(--font-display);
+    font-weight: 800; font-size: 1rem; letter-spacing: -.5px;
+    clip-path: polygon(50% 0, 100% 22%, 100% 74%, 50% 100%, 0 74%, 0 22%);
+}
+.logo-yazi { line-height: 1.15; }
+.logo-yazi strong {
+    display: block; font-family: var(--font-display);
+    font-weight: 800; font-size: .95rem; letter-spacing: .06em; color: #fff;
+}
+.logo-yazi span {
+    display: block; font-size: .62rem; letter-spacing: .22em;
+    color: var(--metin-soluk); text-transform: uppercase;
+}
+
+.ana-menu { display: flex; align-items: center; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+.ana-menu a {
+    display: block; padding: .5rem .8rem;
+    font-size: .72rem; font-weight: 600; letter-spacing: .13em;
+    text-transform: uppercase; color: var(--metin-soluk);
+    transition: color .2s;
+}
+.ana-menu a:hover, .ana-menu a.aktif { color: #fff; }
+
+.dugme {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .7rem 1.4rem; border: 1px solid transparent; cursor: pointer;
+    font-family: var(--font-govde); font-size: .72rem; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    transition: all .22s ease;
+}
+.dugme--kirmizi { background: var(--kirmizi); color: #fff; }
+.dugme--kirmizi:hover { background: #fff; color: var(--siyah); }
+.dugme--cizgi { border-color: rgba(255,255,255,.28); color: #fff; }
+.dugme--cizgi:hover { background: #fff; color: var(--siyah); border-color: #fff; }
+
+.menu-dugmesi {
+    display: none; background: none; border: 0; color: #fff;
+    font-size: 1.5rem; cursor: pointer; padding: .2rem .4rem;
+}
+
+/* =====================  HERO  ===================== */
+.hero {
+    position: relative; min-height: 100svh;
+    display: flex; align-items: center;
+    padding: 8rem 0 5rem;
+    overflow: hidden;
+}
+.hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+        radial-gradient(120% 90% at 78% 12%, rgba(228,0,43,.30) 0%, transparent 58%),
+        linear-gradient(180deg, #0d0e12 0%, #0a0b0d 100%);
+}
+/* Saha çizgisi dokusu */
+.hero::after {
+    content: ""; position: absolute; inset: 0; opacity: .35;
+    background-image:
+        repeating-linear-gradient(90deg, transparent 0 78px, rgba(255,255,255,.028) 78px 79px);
+    mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+}
+.hero > .kapsayici { position: relative; z-index: 2; }
+
+.hero-etiket {
+    display: inline-flex; align-items: center; gap: .7rem;
+    font-size: .68rem; font-weight: 700; letter-spacing: .26em;
+    text-transform: uppercase; color: var(--kirmizi);
+    margin-bottom: 1.6rem;
+}
+.hero-etiket::before {
+    content: ""; width: 42px; height: 2px; background: var(--kirmizi);
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 11vw, 9rem);
+    line-height: .86;
+    letter-spacing: -.035em;
+    margin: 0 0 1.6rem;
+    color: #fff;
+    text-transform: uppercase;
+}
+.hero h1 .ince {
+    display: block;
+    -webkit-text-stroke: 1.5px rgba(255,255,255,.55);
+    color: transparent;
+}
+.hero p {
+    max-width: 46ch; font-size: 1.05rem;
+    color: var(--metin-soluk); margin: 0 0 2.5rem;
+}
+.hero-dugmeler { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.kesfet {
+    position: absolute; left: 50%; bottom: 2rem; translate: -50% 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: .6rem;
+    font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--metin-soluk);
+}
+.kesfet i {
+    width: 1px; height: 46px;
+    background: linear-gradient(180deg, var(--kirmizi), transparent);
+    animation: kaydir 1.9s ease-in-out infinite;
+}
+@keyframes kaydir { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* =====================  BÖLÜM İSKELETİ  ===================== */
+.bolum { padding: clamp(4.5rem, 9vw, 8rem) 0; position: relative; }
+.bolum--koyu  { background: var(--koyu); }
+.bolum--koyu2 { background: var(--koyu-2); }
+
+.bolum-ust { margin-bottom: 3.2rem; }
+.etiket {
+    display: inline-flex; align-items: center; gap: .7rem;
+    font-size: .66rem; font-weight: 700; letter-spacing: .26em;
+    text-transform: uppercase; color: var(--kirmizi); margin-bottom: 1rem;
+}
+.etiket::before { content: ""; width: 30px; height: 2px; background: var(--kirmizi); }
+
+.bolum-baslik {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+    line-height: 1.02; letter-spacing: -.03em;
+    margin: 0; color: #fff;
+}
+.bolum-alt { color: var(--metin-soluk); max-width: 56ch; margin: 1rem 0 0; }
+
+.ust-satir {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+}
+
+/* =====================  KULÜP  ===================== */
+.kulup-izgara {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+}
+.kulup-metin p { color: var(--metin-soluk); margin: 0 0 1.15rem; }
+
+.baskan-karti {
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    border: 1px solid var(--cizgi); padding: 2rem;
+}
+.baskan-foto {
+    width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--kirmizi); margin-bottom: 1.2rem;
+}
+.baskan-foto--bos {
+    display: grid; place-items: center; background: var(--koyu-2);
+    color: var(--kirmizi); font-size: 2rem;
+}
+.baskan-karti blockquote {
+    margin: 0 0 1.2rem; font-size: 1.08rem; line-height: 1.6; color: #fff;
+    font-style: italic;
+}
+.baskan-karti cite {
+    font-style: normal; font-size: .72rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--metin-soluk);
+}
+
+.istatistikler {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--cizgi); border: 1px solid var(--cizgi);
+    margin-top: 3.5rem;
+}
+.istatistik { background: var(--koyu); padding: 1.8rem 1.4rem; text-align: center; }
+.istatistik b {
+    display: block; font-family: var(--font-display); font-weight: 800;
+    font-size: 2.1rem; color: var(--kirmizi); line-height: 1;
+}
+.istatistik span {
+    display: block; margin-top: .6rem; font-size: .68rem;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--metin-soluk);
+}
+
+/* =====================  KADRO  ===================== */
+.pozisyon-baslik {
+    display: flex; align-items: center; gap: 1rem;
+    font-family: var(--font-display); font-weight: 700; font-size: .95rem;
+    letter-spacing: .2em; text-transform: uppercase; color: #fff;
+    margin: 3rem 0 1.4rem;
+}
+.pozisyon-baslik::after { content: ""; flex: 1; height: 1px; background: var(--cizgi); }
+
+.oyuncu-izgara {
+    display: grid; gap: 1px; background: var(--cizgi);
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    border: 1px solid var(--cizgi);
+}
+.oyuncu {
+    position: relative; background: var(--koyu); overflow: hidden;
+    transition: background .3s;
+}
+.oyuncu:hover { background: var(--koyu-2); }
+.oyuncu-gorsel {
+    aspect-ratio: 3/4; background: #0d0f13 center/cover no-repeat;
+    display: grid; place-items: center;
+    filter: grayscale(1) contrast(1.05); transition: filter .35s, scale .5s;
+}
+.oyuncu:hover .oyuncu-gorsel { filter: grayscale(0); scale: 1.03; }
+.oyuncu-gorsel span { font-size: 2.6rem; opacity: .18; }
+.oyuncu-no {
+    position: absolute; top: 0; left: 0; z-index: 2;
+    background: var(--kirmizi); color: #fff;
+    font-family: var(--font-display); font-weight: 800; font-size: 1rem;
+    padding: .35rem .75rem;
+}
+.oyuncu-bilgi { padding: 1rem 1.1rem 1.3rem; }
+.oyuncu-bilgi strong {
+    display: block; font-family: var(--font-display); font-weight: 700;
+    font-size: 1rem; color: #fff; text-transform: uppercase; letter-spacing: .02em;
+}
+.oyuncu-bilgi small {
+    display: block; margin-top: .25rem; font-size: .7rem;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--metin-soluk);
+}
+
+.ekip-izgara {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.ekip-uye { text-align: center; }
+.ekip-foto {
+    aspect-ratio: 1; border-radius: 50%; background: var(--koyu-2) center/cover no-repeat;
+    display: grid; place-items: center; margin: 0 auto .9rem;
+    max-width: 130px; border: 1px solid var(--cizgi); font-size: 2rem; color: var(--kirmizi);
+}
+.ekip-uye strong { display: block; color: #fff; font-size: .95rem; }
+.ekip-uye small {
+    font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--kirmizi);
+}
+
+/* =====================  FİKSTÜR  ===================== */
+.fikstur-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); }
+.alt-baslik {
+    font-family: var(--font-display); font-weight: 700; font-size: .82rem;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--metin-soluk);
+    margin: 0 0 1.4rem; padding-bottom: .9rem; border-bottom: 1px solid var(--cizgi);
+}
+.mac {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.15rem 1.3rem; margin-bottom: .8rem;
+    background: var(--koyu); border-left: 3px solid var(--kirmizi);
+    transition: transform .25s, background .25s;
+}
+.mac:hover { transform: translateX(5px); background: var(--koyu-2); }
+.mac-tarih {
+    flex: none; width: 60px; text-align: center;
+    border-right: 1px solid var(--cizgi); padding-right: 1rem;
+}
+.mac-tarih b {
+    display: block; font-family: var(--font-display); font-weight: 800;
+    font-size: 1.5rem; color: #fff; line-height: 1;
+}
+.mac-tarih span {
+    font-size: .6rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--metin-soluk);
+}
+.mac-orta { flex: 1; min-width: 0; }
+.mac-takimlar {
+    font-family: var(--font-display); font-weight: 700; font-size: .95rem;
+    color: #fff; text-transform: uppercase; letter-spacing: .01em;
+}
+.mac-takimlar em { font-style: normal; color: var(--kirmizi); }
+.mac-yer { font-size: .7rem; color: var(--metin-soluk); margin-top: .2rem; }
+.mac-skor {
+    flex: none; font-family: var(--font-display); font-weight: 800;
+    font-size: 1.3rem; color: #fff; background: var(--kirmizi);
+    padding: .35rem .9rem; letter-spacing: .04em;
+}
+.mac-saat {
+    flex: none; font-family: var(--font-display); font-weight: 700;
+    font-size: 1.05rem; color: var(--metin-soluk);
+}
+.bos-uyari { color: var(--metin-soluk); font-size: .9rem; }
+
+/* =====================  PUAN DURUMU  ===================== */
+.puan-sarmal { overflow-x: auto; border: 1px solid var(--cizgi); }
+.puan-tablo { width: 100%; border-collapse: collapse; min-width: 640px; }
+.puan-tablo thead th {
+    background: var(--koyu-2); color: var(--metin-soluk);
+    font-size: .64rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    padding: .95rem .8rem; text-align: center; white-space: nowrap;
+    border-bottom: 1px solid var(--cizgi);
+}
+.puan-tablo thead th:nth-child(2) { text-align: left; }
+.puan-tablo tbody td {
+    padding: .85rem .8rem; text-align: center; font-size: .88rem;
+    border-bottom: 1px solid var(--cizgi); color: var(--metin-soluk);
+}
+.puan-tablo tbody td:nth-child(2) {
+    text-align: left; color: #fff; font-weight: 600; white-space: nowrap;
+}
+.puan-tablo tbody tr:hover td { background: rgba(255,255,255,.025); }
+.puan-tablo tbody tr.bizim-takim td { background: rgba(228,0,43,.10); color: #fff; }
+.puan-tablo tbody tr.bizim-takim td:nth-child(2) { color: var(--kirmizi); font-weight: 800; }
+.puan-tablo .sira {
+    font-family: var(--font-display); font-weight: 800; color: #fff;
+}
+.puan-tablo .puan { color: #fff; font-weight: 800; font-family: var(--font-display); }
+.puan-aciklama {
+    display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.1rem;
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--metin-soluk);
+}
+.puan-aciklama i { display: inline-block; width: 10px; height: 10px; margin-right: .5rem; }
+
+/* =====================  HABERLER  ===================== */
+.haber-izgara {
+    display: grid; gap: 1.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+}
+.haber {
+    display: flex; flex-direction: column;
+    background: var(--koyu); border: 1px solid var(--cizgi);
+    transition: transform .3s, border-color .3s;
+}
+.haber:hover { transform: translateY(-6px); border-color: rgba(228,0,43,.5); }
+.haber-gorsel {
+    aspect-ratio: 16/10; background: #0d0f13 center/cover no-repeat;
+    display: grid; place-items: center; position: relative; overflow: hidden;
+}
+.haber-gorsel span { font-family: var(--font-display); font-size: 2.4rem; color: rgba(255,255,255,.07); font-weight: 800; }
+.haber-kategori {
+    position: absolute; top: 0; left: 0;
+    background: var(--kirmizi); color: #fff;
+    font-size: .6rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    padding: .4rem .8rem;
+}
+.haber-govde { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.haber-tarih {
+    font-size: .64rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--metin-soluk); margin-bottom: .7rem;
+}
+.haber-govde h3 {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.12rem;
+    line-height: 1.28; color: #fff; margin: 0 0 .7rem;
+}
+.haber-govde p { font-size: .88rem; color: var(--metin-soluk); margin: 0 0 1.2rem; flex: 1; }
+.oku {
+    font-size: .68rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--kirmizi);
+    display: inline-flex; align-items: center; gap: .5rem; align-self: flex-start;
+}
+.oku:hover { gap: .9rem; }
+.oku span { transition: all .2s; }
+
+/* =====================  GALERİ  ===================== */
+.galeri-izgara {
+    display: grid; gap: 8px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 190px;
+}
+.galeri-oge {
+    position: relative; overflow: hidden; background: var(--koyu-2) center/cover no-repeat;
+    display: grid; place-items: center;
+}
+.galeri-oge:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.galeri-oge:nth-child(6) { grid-column: span 2; }
+.galeri-oge::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(10,11,13,.85));
+    opacity: 0; transition: opacity .3s;
+}
+.galeri-oge:hover::after { opacity: 1; }
+.galeri-oge b {
+    position: absolute; left: 1rem; bottom: .9rem; z-index: 2;
+    font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: #fff;
+    opacity: 0; translate: 0 8px; transition: all .3s;
+}
+.galeri-oge:hover b { opacity: 1; translate: 0; }
+.galeri-rozet {
+    position: absolute; top: .7rem; right: .7rem; z-index: 2;
+    background: var(--kirmizi); color: #fff; padding: .2rem .6rem;
+    font-size: .58rem; letter-spacing: .16em; text-transform: uppercase;
+}
+
+/* =====================  SPONSORLAR  ===================== */
+.sponsor-grup + .sponsor-grup { margin-top: 2.8rem; }
+.sponsor-etiket {
+    font-size: .66rem; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--kirmizi); margin-bottom: 1.2rem;
+}
+.sponsor-izgara {
+    display: grid; gap: 1px; background: var(--cizgi);
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    border: 1px solid var(--cizgi);
+}
+.sponsor {
+    background: var(--koyu); aspect-ratio: 5/2;
+    display: grid; place-items: center; padding: 1.2rem;
+    filter: grayscale(1) opacity(.55); transition: filter .3s;
+}
+.sponsor:hover { filter: none; }
+.sponsor span {
+    font-family: var(--font-display); font-weight: 700; font-size: .85rem;
+    letter-spacing: .1em; text-transform: uppercase; color: #fff; text-align: center;
+}
+.sponsor--ana { aspect-ratio: 5/1.4; }
+
+/* =====================  İLETİŞİM  ===================== */
+.iletisim-izgara { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+.iletisim-satir {
+    display: flex; gap: 1.1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--cizgi);
+}
+.iletisim-satir i {
+    flex: none; width: 40px; height: 40px; display: grid; place-items: center;
+    border: 1px solid var(--kirmizi); color: var(--kirmizi); font-style: normal;
+    font-size: .62rem; letter-spacing: .1em; font-weight: 700;
+}
+.iletisim-satir b { display: block; color: #fff; font-size: .95rem; }
+.iletisim-satir small { color: var(--metin-soluk); font-size: .8rem; }
+
+.form-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.alan { display: flex; flex-direction: column; gap: .5rem; }
+.alan--tam { grid-column: 1 / -1; }
+.alan label {
+    font-size: .62rem; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--metin-soluk);
+}
+.alan input, .alan textarea, .alan select {
+    background: var(--koyu); border: 1px solid var(--cizgi); color: #fff;
+    padding: .85rem 1rem; font-family: inherit; font-size: .92rem;
+    transition: border-color .2s;
+}
+.alan input:focus, .alan textarea:focus, .alan select:focus {
+    outline: none; border-color: var(--kirmizi);
+}
+.alan textarea { resize: vertical; min-height: 130px; }
+
+.bildirim {
+    padding: .9rem 1.1rem; margin-bottom: 1.2rem; font-size: .88rem;
+    border-left: 3px solid;
+}
+.bildirim--basari { background: rgba(34,197,94,.10); border-color: #22c55e; color: #86efac; }
+.bildirim--hata   { background: rgba(228,0,43,.10);  border-color: var(--kirmizi); color: #fca5a5; }
+
+/* =====================  FOOTER  ===================== */
+.alt-bilgi { background: #07080a; border-top: 1px solid var(--cizgi); padding: 4rem 0 0; }
+.alt-izgara {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem;
+}
+.alt-bilgi h4 {
+    font-size: .68rem; font-weight: 700; letter-spacing: .22em;
+    text-transform: uppercase; color: #fff; margin: 0 0 1.2rem;
+}
+.alt-bilgi ul { list-style: none; margin: 0; padding: 0; }
+.alt-bilgi li { margin-bottom: .55rem; }
+.alt-bilgi a { color: var(--metin-soluk); font-size: .88rem; }
+.alt-bilgi a:hover { color: var(--kirmizi); }
+.alt-bilgi p { color: var(--metin-soluk); font-size: .88rem; }
+.telif {
+    border-top: 1px solid var(--cizgi); padding: 1.5rem 0;
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-size: .74rem; color: var(--metin-soluk);
+}
+
+/* =====================  KAYDIRMA ANİMASYONU  ===================== */
+.beliren { opacity: 0; translate: 0 26px; transition: opacity .7s ease, translate .7s ease; }
+.beliren.gorunur { opacity: 1; translate: 0; }
+
+/* =====================  DUYARLI (RESPONSIVE)  ===================== */
+@media (max-width: 1024px) {
+    .kulup-izgara, .fikstur-izgara, .iletisim-izgara { grid-template-columns: 1fr; }
+    .istatistikler { grid-template-columns: repeat(2, 1fr); }
+    .galeri-izgara { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+    .alt-izgara { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+    .menu-dugmesi { display: block; }
+    .ana-menu {
+        position: fixed; inset: 0 0 auto 0; flex-direction: column; align-items: stretch;
+        background: rgba(10,11,13,.98); backdrop-filter: blur(16px);
+        padding: 5.5rem 1.5rem 2rem; gap: 0;
+        translate: 0 -100%; transition: translate .4s cubic-bezier(.4,0,.2,1);
+        border-bottom: 1px solid var(--cizgi);
+    }
+    .ana-menu.acik { translate: 0; }
+    .ana-menu a { padding: .9rem 0; font-size: .8rem; border-bottom: 1px solid var(--cizgi); }
+    .ust-bar .dugme { display: none; }
+    .form-izgara { grid-template-columns: 1fr; }
+    .alt-izgara { grid-template-columns: 1fr; gap: 2rem; }
+    .galeri-izgara .galeri-oge:nth-child(n) { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 520px) {
+    .kapsayici { width: calc(100% - 2rem); }
+    .istatistikler { grid-template-columns: 1fr; }
+    .mac { flex-wrap: wrap; }
+}
+
+/* =====================  ADMIN PANELİ  ===================== */
+.yonetim { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+.yan-menu { background: #07080a; border-right: 1px solid var(--cizgi); padding: 1.6rem 1.1rem; }
+.yan-menu .logo { margin-bottom: 2.2rem; }
+.yan-menu nav a {
+    display: flex; align-items: center; gap: .7rem;
+    padding: .72rem .9rem; margin-bottom: .25rem;
+    font-size: .82rem; color: var(--metin-soluk); transition: all .2s;
+}
+.yan-menu nav a:hover { background: rgba(255,255,255,.05); color: #fff; }
+.yan-menu nav a.aktif { background: var(--kirmizi); color: #fff; }
+.yan-menu .ayrac { height: 1px; background: var(--cizgi); margin: 1.2rem 0; }
+
+.yonetim-govde { padding: 2.2rem clamp(1.2rem, 3vw, 2.8rem); background: var(--siyah); }
+.yonetim-baslik {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap; margin-bottom: 1.8rem;
+}
+.yonetim-baslik h1 {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.6rem;
+    color: #fff; margin: 0;
+}
+
+.kutu { background: var(--koyu); border: 1px solid var(--cizgi); }
+.kutu-govde { padding: 1.6rem; }
+
+.ozet-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.ozet { background: var(--koyu); border: 1px solid var(--cizgi); border-left: 3px solid var(--kirmizi); padding: 1.4rem; }
+.ozet span { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--metin-soluk); }
+.ozet b { display: block; font-family: var(--font-display); font-size: 2rem; color: #fff; line-height: 1.2; }
+
+.veri-tablo { width: 100%; border-collapse: collapse; }
+.veri-tablo th {
+    background: var(--koyu-2); text-align: left; padding: .85rem 1rem;
+    font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--metin-soluk); border-bottom: 1px solid var(--cizgi);
+}
+.veri-tablo td { padding: .85rem 1rem; border-bottom: 1px solid var(--cizgi); font-size: .88rem; }
+.veri-tablo tbody tr:hover { background: rgba(255,255,255,.02); }
+.veri-tablo .sag { text-align: right; white-space: nowrap; }
+
+.mini {
+    display: inline-block; padding: .42rem .85rem; font-size: .64rem;
+    letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
+    border: 1px solid var(--cizgi); color: var(--metin); background: none; cursor: pointer;
+    transition: all .2s;
+}
+.mini:hover { border-color: var(--kirmizi); color: var(--kirmizi); }
+.mini--dolu { background: var(--kirmizi); border-color: var(--kirmizi); color: #fff; }
+.mini--dolu:hover { background: #fff; border-color: #fff; color: var(--siyah); }
+
+.rozet {
+    display: inline-block; padding: .22rem .6rem; font-size: .6rem;
+    letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+}
+.rozet--yesil { background: rgba(34,197,94,.15); color: #4ade80; }
+.rozet--gri   { background: rgba(255,255,255,.08); color: var(--metin-soluk); }
+.rozet--kirmizi { background: var(--kirmizi); color: #fff; }
+
+.hata { color: #fca5a5; font-size: .78rem; }
+.ipucu { color: var(--metin-soluk); font-size: .74rem; }
+
+@media (max-width: 860px) {
+    .yonetim { grid-template-columns: 1fr; }
+    .yan-menu { border-right: 0; border-bottom: 1px solid var(--cizgi); }
+    .yan-menu nav { display: flex; flex-wrap: wrap; gap: .3rem; }
+}
+</style></head><body>
+<header class="ust-bar">
+<a class="logo" href="#hero"><span class="logo-isaret">BS</span>
+<span class="logo-yazi"><strong>BALIKESİRSPOR</strong><span>Kırmızı · Beyaz</span></span></a>
+<nav><ul class="ana-menu">
+<li><a href="#kulup">Kulüp</a></li><li><a href="#takim">Takım</a></li><li><a href="#fikstur">Fikstür</a></li>
+<li><a href="#puan">Puan Durumu</a></li><li><a href="#haberler">Haberler</a></li><li><a href="#galeri">Galeri</a></li>
+<li><a href="#sponsorlar">Sponsorlar</a></li><li><a href="#iletisim">İletişim</a></li></ul></nav>
+<a class="dugme dugme--kirmizi" href="#">Yönetim</a><button class="menu-dugmesi">☰</button></header>
+<main><section id="hero" class="hero"><div class="kapsayici">
+<span class="hero-etiket">Resmî Web Sitesi · Kırmızı-Beyaz</span>
+<h1>BALIKESİR<span class="ince">SPOR</span></h1>
+<p>Şehrin futbol sevdası bir asra yakın süredir aynı renklerin altında. Haberler, kadro, fikstür ve puan durumu — hepsi tek sayfada.</p>
+<div class="hero-dugmeler"><a href="#fikstur" class="dugme dugme--kirmizi">Fikstür →</a>
+<a href="#haberler" class="dugme dugme--cizgi">Haberler</a></div></div>
+<div class="kesfet"><span>Keşfet</span><i></i></div></section>
+
+<section id="kulup" class="bolum bolum--koyu"><div class="kapsayici">
+<div class="bolum-ust beliren"><span class="etiket">Kulüp</span>
+<h2 class="bolum-baslik">Kırmızı-beyazlı yolculuk</h2></div>
+<div class="kulup-izgara"><div class="kulup-metin beliren">
+<p>Balıkesirspor 6 Haziran 1966'da kuruldu ve 1967-68 sezonunda profesyonel liglerde mücadele etmeye başladı. İlk resmî maçını 20 Ağustos 1967'de Malatyaspor karşısında 3-1 kazandı.</p>
+<p>Kulüp ilk şampiyonluğunu 1974-75 sezonunda elde ederek Türkiye 1. Ligi'ne yükseldi. 2013-14 sezonunda TFF 1. Lig'i ikinci sırada tamamlayarak 39 yıl sonra yeniden Süper Lig'e çıktı.</p>
+<p>Bugün TFF 3. Lig'de mücadele eden kulüp, 15.800 kişilik Balıkesir Atatürk Stadyumu'nda ev sahipliği yapıyor.</p></div>
+<aside class="baskan-karti beliren"><div class="baskan-foto baskan-foto--bos">★</div>
+<blockquote>"Bu şehrin çocukları için, tribündeki her ses için sözümüz var: Balıkesirspor'u yeniden yükselteceğiz."</blockquote>
+<cite>Kulüp Başkanı</cite></aside></div>
+<div class="istatistikler beliren">
+<div class="istatistik"><b>1966</b><span>Kuruluş Yılı</span></div>
+<div class="istatistik"><b>15.800</b><span>Stat Kapasitesi</span></div>
+<div class="istatistik"><b>TFF 3. Lig 2. Grup</b><span>Mücadele Ettiği Lig</span></div>
+<div class="istatistik"><b>0</b><span>Puan</span></div></div></div></section>
+
+<section id="takim" class="bolum"><div class="kapsayici">
+<div class="bolum-ust beliren"><span class="etiket">Takım &amp; Kadro</span><h2 class="bolum-baslik">A Takımı</h2>
+<p class="bolum-alt">Kırmızı-beyazlı formayı giyen kadromuz ve teknik ekibimiz.</p></div>
+<p class="bos-uyari">Kadro bilgisi henüz girilmemiş. — 2026-27 kadrosu doğrulanabilir bir kaynaktan teyit edilemediği için boş bırakıldı; yönetim panelinden girilecek.</p>
+</div></section>
+
+<section id="fikstur" class="bolum bolum--koyu"><div class="kapsayici">
+<div class="bolum-ust beliren"><span class="etiket">Fikstür &amp; Sonuçlar</span>
+<h2 class="bolum-baslik">Sahaya çıkıyoruz</h2></div><div class="fikstur-izgara">
+<div class="beliren"><h3 class="alt-baslik">Yaklaşan Maçlar</h3><div class="mac"><div class="mac-tarih"><b>06</b><span>EYL</span></div><div class="mac-orta"><div class="mac-takimlar"><em>Balıkesirspor</em> <span style="color:var(--metin-soluk)">–</span> Bucaspor 1928</div><div class="mac-yer">Balıkesir Atatürk Stadyumu · 1. hafta</div></div><div class="mac-saat">—</div></div><div class="mac"><div class="mac-tarih"><b>13</b><span>EYL</span></div><div class="mac-orta"><div class="mac-takimlar">Alanya 1221 FSK <span style="color:var(--metin-soluk)">–</span> <em>Balıkesirspor</em></div><div class="mac-yer">2. hafta</div></div><div class="mac-saat">—</div></div><div class="mac"><div class="mac-tarih"><b>20</b><span>EYL</span></div><div class="mac-orta"><div class="mac-takimlar"><em>Balıkesirspor</em> <span style="color:var(--metin-soluk)">–</span> Uşakspor</div><div class="mac-yer">Balıkesir Atatürk Stadyumu · 3. hafta</div></div><div class="mac-saat">—</div></div><div class="mac"><div class="mac-tarih"><b>27</b><span>EYL</span></div><div class="mac-orta"><div class="mac-takimlar">Eskişehirspor <span style="color:var(--metin-soluk)">–</span> <em>Balıkesirspor</em></div><div class="mac-yer">4. hafta</div></div><div class="mac-saat">—</div></div></div><div class="beliren"><h3 class="alt-baslik">Son Sonuçlar</h3><p class="bos-uyari">Sonuç bilgisi yakında. — 2026-27 sezonu 6 Eylül 2026'da başlıyor.</p></div></div></div></section><section id="puan" class="bolum"><div class="kapsayici"><div class="bolum-ust ust-satir beliren"><div><span class="etiket">Lig</span><h2 class="bolum-baslik">Puan Durumu</h2></div><span class="ipucu">TFF 3. Lig 2. Grup · 2026-2027 sezonu</span></div><div class="puan-sarmal beliren"><table class="puan-tablo"><thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>A</th><th>Y</th><th>AV</th><th>P</th></tr></thead><tbody><tr><td class="sira">1</td><td>1922 Akşehir SK</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">2</td><td>Alanya 1221 FSK</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">3</td><td>Altay</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">4</td><td>Ayvalıkgücü Belediyespor</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr class="bizim-takim"><td class="sira">5</td><td>Balıkesirspor</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">6</td><td>Bigaspor</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">7</td><td>Bucaspor 1928</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">8</td><td>Bursa Nilüfer FK</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">9</td><td>Bursa Yıldırımspor</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">10</td><td>Denizli İdman Yurdu</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">11</td><td>Eskişehir Anadolu SF</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">12</td><td>Eskişehirspor</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">13</td><td>Etimesgut SK</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">14</td><td>Karşıyaka</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">15</td><td>Kepezspor</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">16</td><td>Söke 1970 SK</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">17</td><td>Tire 2021 FK</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr><tr><td class="sira">18</td><td>Uşakspor</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="puan">0</td></tr></tbody></table></div><div class="puan-aciklama"><span><i style="background:var(--kirmizi)"></i>Balıkesirspor</span><span>Sezon henüz başlamadı — ilk maç 6 Eylül 2026</span></div></div></section><section id="haberler" class="bolum bolum--koyu"><div class="kapsayici"><div class="bolum-ust beliren"><span class="etiket">Haberler</span><h2 class="bolum-baslik">Kulüpten son</h2></div><p class="bos-uyari">Henüz haber eklenmemiş. — Kulübün haber metinleri telife tabi olduğu için kopyalanmadı; panelden girilecek.</p></div></section><section id="galeri" class="bolum"><div class="kapsayici"><div class="bolum-ust beliren"><span class="etiket">Galeri</span><h2 class="bolum-baslik">Tribünden kareler</h2></div><p class="bos-uyari">Galeriye henüz içerik eklenmemiş. — Kulüp fotoğrafları telif hakkına tabi olduğu için projeye kopyalanmadı. Kendi görsellerini <code>wwwroot/img</code> altına koyup panelden ekleyebilirsin.</p></div></section><section id="sponsorlar" class="bolum bolum--koyu"><div class="kapsayici"><div class="bolum-ust beliren"><span class="etiket">Destekçilerimiz</span><h2 class="bolum-baslik">Sponsorlarımız</h2></div><div class="sponsor-grup beliren"><div class="sponsor-etiket">Ana Sponsor</div><div class="sponsor-izgara"><a class="sponsor sponsor--ana" href="#"><span>Nev Sağlık Grubu</span></a></div></div><div class="sponsor-grup beliren"><div class="sponsor-etiket">Resmî Sponsor</div><div class="sponsor-izgara"><a class="sponsor" href="#"><span>Balıkesirspor Store</span></a></div></div></div></section><section id="iletisim" class="bolum"><div class="kapsayici">
+<div class="bolum-ust beliren"><span class="etiket">İletişim</span><h2 class="bolum-baslik">Bize ulaşın</h2></div>
+<div class="iletisim-izgara"><div class="beliren">
+<div class="iletisim-satir"><i>ADR</i><div><b>Gümüşçeşme Mah. Eski Kepsut Yolu, Ali Hikmet Paşa Tesisleri Yanı, Balıkesirspor Tesisleri, Balıkesir</b><small>Adres</small></div></div>
+<div class="iletisim-satir"><i>TEL</i><div><b>0 (266) 239 12 35</b><small>Telefon</small></div></div>
+<div class="iletisim-satir"><i>E-P</i><div><b>info@balikesirspor.com.tr</b><small>E-posta</small></div></div>
+<div class="iletisim-satir"><i>STA</i><div><b>Balıkesir Atatürk Stadyumu (15.800 kişilik)</b><small>Stadyum</small></div></div>
+<div class="iletisim-satir"><i>MAĞ</i><div><b>Bahçelievler Mah. Atatürk Cad. No:2/A, Altıeylül / Balıkesir — 0 (266) 243 19 66</b><small>Mağaza</small></div></div>
+</div><div class="beliren"><form class="form-izgara" onsubmit="return false">
+<div class="alan"><label>Ad Soyad</label><input required></div>
+<div class="alan"><label>E-posta</label><input type="email" required></div>
+<div class="alan alan--tam"><label>Konu</label><input></div>
+<div class="alan alan--tam"><label>Mesajınız</label><textarea required></textarea></div>
+<div class="alan--tam"><button class="dugme dugme--kirmizi">Gönder</button></div>
+</form></div></div></div></section></main>
+<footer class="alt-bilgi"><div class="kapsayici"><div class="alt-izgara">
+<div><a class="logo" href="#hero" style="margin-bottom:1.2rem"><span class="logo-isaret">BS</span>
+<span class="logo-yazi"><strong>BALIKESİRSPOR</strong><span>Kırmızı · Beyaz</span></span></a>
+<p>Balıkesir'in futbol sevdasını temsil eden kırmızı-beyazlı kulübün resmî web sitesi.</p></div>
+<div><h4>Hızlı Bağlantılar</h4><ul><li><a href="#kulup">Kulüp</a></li><li><a href="#takim">Takım</a></li>
+<li><a href="#fikstur">Fikstür</a></li><li><a href="#puan">Puan Durumu</a></li><li><a href="#haberler">Haberler</a></li></ul></div>
+<div><h4>Kulüp</h4><p>Gümüşçeşme Mah. Eski Kepsut Yolu<br>Balıkesirspor Tesisleri, Balıkesir<br>
+<a href="tel:+902662391235">0 (266) 239 12 35</a><br><a href="mailto:info@balikesirspor.com.tr">info@balikesirspor.com.tr</a></p>
+<p style="margin-top:1rem"><a href="#" style="color:var(--kirmizi)">Yönetim Paneli →</a></p></div>
+</div><div class="telif"><span>© 2026 Balıkesirspor Futbol Kulübü.</span><span>Staj projesi · ASP.NET Core MVC</span></div>
+</div></footer><script>// ---- Navbar: sayfa kaydırılınca zemin kazanır ----
+const ustBar = document.querySelector('.ust-bar');
+const menu = document.querySelector('.ana-menu');
+const menuDugmesi = document.querySelector('.menu-dugmesi');
+
+function barGuncelle() {
+    if (!ustBar) return;
+    ustBar.classList.toggle('kaydi', window.scrollY > 40);
+}
+window.addEventListener('scroll', barGuncelle, { passive: true });
+barGuncelle();
+
+// ---- Mobil menü ----
+menuDugmesi?.addEventListener('click', () => menu.classList.toggle('acik'));
+menu?.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => menu.classList.remove('acik')));
+
+// ---- Aktif bölümü menüde işaretle ----
+const bolumler = [...document.querySelectorAll('section[id]')];
+const baglantilar = new Map(
+    [...document.querySelectorAll('.ana-menu a[href*="#"]')]
+        .map(a => [a.getAttribute('href').split('#')[1], a])
+);
+
+if (bolumler.length && baglantilar.size) {
+    const gozlemci = new IntersectionObserver(kayitlar => {
+        kayitlar.forEach(k => {
+            if (!k.isIntersecting) return;
+            baglantilar.forEach(a => a.classList.remove('aktif'));
+            baglantilar.get(k.target.id)?.classList.add('aktif');
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    bolumler.forEach(b => gozlemci.observe(b));
+}
+
+// ---- Kaydırınca beliren öğeler ----
+const belirenler = document.querySelectorAll('.beliren');
+if (belirenler.length) {
+    const belirmeGozlemcisi = new IntersectionObserver((kayitlar, gozlemci) => {
+        kayitlar.forEach((k, i) => {
+            if (!k.isIntersecting) return;
+            setTimeout(() => k.target.classList.add('gorunur'), i * 70);
+            gozlemci.unobserve(k.target);
+        });
+    }, { threshold: 0.12 });
+    belirenler.forEach(e => belirmeGozlemcisi.observe(e));
+}
+
+// ---- Silme onayı ----
+document.querySelectorAll('form[data-onay]').forEach(f =>
+    f.addEventListener('submit', e => {
+        if (!confirm(f.dataset.onay)) e.preventDefault();
+    }));
+</script></body></html>

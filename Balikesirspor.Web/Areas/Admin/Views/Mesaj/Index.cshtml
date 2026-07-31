@@ -1,0 +1,46 @@
+@model List<IletisimMesaji>
+@{ ViewData["Title"] = "Mesajlar"; }
+
+<div class="yonetim-baslik"><h1>İletişim Mesajları</h1></div>
+
+@if (!Model.Any())
+{
+    <p class="ipucu">Henüz mesaj yok.</p>
+}
+else
+{
+    <div class="kutu">
+        <table class="veri-tablo">
+            <thead><tr><th>Gönderen</th><th>Konu</th><th>Mesaj</th><th>Tarih</th><th class="sag">İşlem</th></tr></thead>
+            <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>
+                        <strong style="color:#fff">@m.AdSoyad</strong>
+                        @if (!m.Okundu) { <span class="rozet rozet--kirmizi" style="margin-left:.4rem">Yeni</span> }
+                        <br /><span class="ipucu">@m.Email</span>
+                    </td>
+                    <td class="ipucu">@m.Konu</td>
+                    <td class="ipucu" style="max-width:320px">@m.Mesaj</td>
+                    <td class="ipucu">@m.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td class="sag">
+                        @if (!m.Okundu)
+                        {
+                            <form asp-action="Okundu" asp-route-id="@m.Id" method="post" style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <button class="mini">Okundu</button>
+                            </form>
+                        }
+                        <form asp-action="Sil" asp-route-id="@m.Id" method="post" style="display:inline"
+                              data-onay="Bu mesaj silinsin mi?">
+                            @Html.AntiForgeryToken()
+                            <button class="mini">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

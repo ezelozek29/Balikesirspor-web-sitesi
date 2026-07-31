@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Yönetim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@{
+    // Aktif menü öğesini işaretlemek için mevcut controller adı
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Aktif(string c) => ctrl == c ? "aktif" : "";
+}
+<div class="yonetim">
+
+    <aside class="yan-menu">
+        <a class="logo" href="/">
+            <span class="logo-isaret">BS</span>
+            <span class="logo-yazi"><strong>YÖNETİM</strong><span>Balıkesirspor</span></span>
+        </a>
+
+        <nav>
+            <a class="@Aktif("Dashboard")"  asp-area="Admin" asp-controller="Dashboard"  asp-action="Index">◧ Panel</a>
+            <div class="ayrac"></div>
+            <a class="@Aktif("Sayfa")"      asp-area="Admin" asp-controller="Sayfa"      asp-action="Index">▤ Sayfa Metinleri</a>
+            <a class="@Aktif("Haber")"      asp-area="Admin" asp-controller="Haber"      asp-action="Index">▦ Haberler</a>
+            <a class="@Aktif("Oyuncu")"     asp-area="Admin" asp-controller="Oyuncu"     asp-action="Index">◉ Oyuncular</a>
+            <a class="@Aktif("TeknikEkip")" asp-area="Admin" asp-controller="TeknikEkip" asp-action="Index">◈ Teknik Ekip</a>
+            <a class="@Aktif("Mac")"        asp-area="Admin" asp-controller="Mac"        asp-action="Index">▷ Maçlar</a>
+            <a class="@Aktif("PuanDurumu")" asp-area="Admin" asp-controller="PuanDurumu" asp-action="Index">≡ Puan Durumu</a>
+            <a class="@Aktif("Galeri")"     asp-area="Admin" asp-controller="Galeri"     asp-action="Index">▣ Galeri</a>
+            <a class="@Aktif("Sponsor")"    asp-area="Admin" asp-controller="Sponsor"    asp-action="Index">◇ Sponsorlar</a>
+            <a class="@Aktif("Mesaj")"      asp-area="Admin" asp-controller="Mesaj"      asp-action="Index">✉ Mesajlar</a>
+            <div class="ayrac"></div>
+            <a href="/">← Siteye dön</a>
+        </nav>
+    </aside>
+
+    <main class="yonetim-govde">
+        @if (TempData["Basari"] is not null)
+        {
+            <div class="bildirim bildirim--basari">@TempData["Basari"]</div>
+        }
+        @RenderBody()
+    </main>
+
+</div>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

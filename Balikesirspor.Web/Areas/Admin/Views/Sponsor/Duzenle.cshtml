@@ -1,0 +1,19 @@
+@model Sponsor
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{ ViewData["Title"] = "Sponsor"; }
+
+<div class="yonetim-baslik"><h1>Sponsor Düzenle</h1></div>
+
+<div class="kutu"><div class="kutu-govde">
+    <form asp-action="Duzenle" method="post" class="form-izgara">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <partial name="_Form" model="Model" />
+        <div class="alan--tam">
+            <button class="dugme dugme--kirmizi">Kaydet</button>
+            <a asp-action="Index" class="mini" style="margin-left:.6rem">Vazgeç</a>
+        </div>
+    </form>
+</div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

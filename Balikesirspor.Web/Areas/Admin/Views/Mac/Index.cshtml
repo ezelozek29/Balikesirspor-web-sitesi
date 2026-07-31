@@ -1,0 +1,35 @@
+@model List<Mac>
+@{ ViewData["Title"] = "Maçlar"; }
+
+<div class="yonetim-baslik">
+    <h1>Maçlar</h1>
+    <a class="dugme dugme--kirmizi" asp-action="Ekle">+ Yeni Maç</a>
+</div>
+
+<div class="kutu">
+    <table class="veri-tablo">
+        <thead><tr><th>Hf.</th><th>Karşılaşma</th><th>Tarih</th><th>Skor</th><th class="sag">İşlem</th></tr></thead>
+        <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td class="ipucu">@m.Hafta</td>
+                <td style="color:#fff">@m.EvSahibi.Ad <span class="ipucu">–</span> @m.Deplasman.Ad</td>
+                <td class="ipucu">@m.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>
+                    @if (m.Oynandi) { <span class="rozet rozet--kirmizi">@m.SkorMetni</span> }
+                    else { <span class="rozet rozet--gri">Oynanmadı</span> }
+                </td>
+                <td class="sag">
+                    <a class="mini" asp-action="Duzenle" asp-route-id="@m.Id">Düzenle</a>
+                    <form asp-action="Sil" asp-route-id="@m.Id" method="post" style="display:inline"
+                          data-onay="Bu maç silinsin mi?">
+                        @Html.AntiForgeryToken()
+                        <button class="mini">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

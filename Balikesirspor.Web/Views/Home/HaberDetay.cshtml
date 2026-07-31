@@ -1,0 +1,30 @@
+@model Haber
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<article class="bolum" style="padding-top:11rem">
+    <div class="kapsayici" style="max-width:820px">
+        <a href="/#haberler" class="oku" style="margin-bottom:2rem"><span>←</span> Haberler</a>
+
+        <span class="etiket" style="margin-top:1.5rem">@Model.Kategori.Ad</span>
+        <h1 class="bolum-baslik" style="font-size:clamp(1.9rem,4vw,3rem)">@Model.Baslik</h1>
+        <p class="ipucu" style="margin-top:.8rem">@Model.YayinTarihi.ToString("dd MMMM yyyy · HH:mm")</p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ResimUrl))
+        {
+            <img src="@Model.ResimUrl" alt="@Model.Baslik" style="margin:2.5rem 0;width:100%" />
+        }
+        else
+        {
+            <div style="height:4px;background:var(--kirmizi);width:70px;margin:2.5rem 0"></div>
+        }
+
+        <div style="color:var(--metin-soluk);font-size:1.05rem">
+            @foreach (var p in Model.Icerik.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+            {
+                <p>@p</p>
+            }
+        </div>
+    </div>
+</article>

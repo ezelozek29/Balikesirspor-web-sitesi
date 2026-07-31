@@ -1,0 +1,38 @@
+@model Oyuncu
+
+<div class="alan">
+    <label asp-for="Ad">Ad</label>
+    <input asp-for="Ad" />
+    <span asp-validation-for="Ad" class="hata"></span>
+</div>
+<div class="alan">
+    <label asp-for="Soyad">Soyad</label>
+    <input asp-for="Soyad" />
+    <span asp-validation-for="Soyad" class="hata"></span>
+</div>
+<div class="alan">
+    <label asp-for="FormaNo">Forma No</label>
+    <input asp-for="FormaNo" type="number" min="1" max="99" />
+</div>
+<div class="alan">
+    <label asp-for="PozisyonId">Pozisyon</label>
+    <select asp-for="PozisyonId" asp-items="@(ViewBag.Pozisyonlar as SelectList)"></select>
+</div>
+<div class="alan">
+    <label asp-for="DogumTarihi">Doğum Tarihi</label>
+    <input asp-for="DogumTarihi" type="date" />
+</div>
+<div class="alan">
+    <label asp-for="Uyruk">Uyruk</label>
+    <input asp-for="Uyruk" />
+</div>
+<div class="alan alan--tam">
+    <label asp-for="FotoUrl">Fotoğraf URL</label>
+    <input asp-for="FotoUrl" placeholder="/img/oyuncu1.jpg" />
+</div>
+<div class="alan alan--tam" style="flex-direction:row;align-items:center;gap:.6rem">
+    <input asp-for="Aktif" type="checkbox" style="width:auto" />
+    <label asp-for="Aktif" style="letter-spacing:normal;text-transform:none;font-size:.88rem;color:var(--metin)">
+        Aktif kadroda
+    </label>
+</div>

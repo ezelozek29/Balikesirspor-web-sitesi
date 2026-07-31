@@ -1,0 +1,23 @@
+@model GaleriOge
+
+<div class="alan">
+    <label asp-for="Baslik">Başlık</label>
+    <input asp-for="Baslik" />
+</div>
+<div class="alan">
+    <label asp-for="Tur">Tür</label>
+    <select asp-for="Tur" asp-items="Html.GetEnumSelectList<GaleriTuru>()"></select>
+</div>
+<div class="alan alan--tam">
+    <label asp-for="DosyaUrl">Dosya URL</label>
+    <input asp-for="DosyaUrl" placeholder="/img/galeri1.jpg" />
+    <span asp-validation-for="DosyaUrl" class="hata"></span>
+</div>
+<div class="alan">
+    <label asp-for="KapakUrl">Kapak Görseli (video için)</label>
+    <input asp-for="KapakUrl" />
+</div>
+<div class="alan">
+    <label asp-for="SiraNo">Sıra No</label>
+    <input asp-for="SiraNo" type="number" />
+</div>

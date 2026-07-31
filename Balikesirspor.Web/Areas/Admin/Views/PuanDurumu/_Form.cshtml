@@ -1,0 +1,42 @@
+@model PuanDurumu
+
+<div class="alan">
+    <label asp-for="TakimId">Takım</label>
+    <select asp-for="TakimId" asp-items="@(ViewBag.Takimlar as SelectList)"></select>
+</div>
+<div class="alan">
+    <label asp-for="Sezon">Sezon</label>
+    <input asp-for="Sezon" placeholder="2025-2026" />
+    <span asp-validation-for="Sezon" class="hata"></span>
+</div>
+<div class="alan alan--tam">
+    <label asp-for="Grup">Grup / Lig</label>
+    <input asp-for="Grup" placeholder="BAL 8. Grup" />
+</div>
+<div class="alan">
+    <label asp-for="OynananMac">Oynanan (O)</label>
+    <input asp-for="OynananMac" type="number" min="0" />
+</div>
+<div class="alan">
+    <label asp-for="Galibiyet">Galibiyet (G)</label>
+    <input asp-for="Galibiyet" type="number" min="0" />
+</div>
+<div class="alan">
+    <label asp-for="Beraberlik">Beraberlik (B)</label>
+    <input asp-for="Beraberlik" type="number" min="0" />
+</div>
+<div class="alan">
+    <label asp-for="Maglubiyet">Mağlubiyet (M)</label>
+    <input asp-for="Maglubiyet" type="number" min="0" />
+</div>
+<div class="alan">
+    <label asp-for="AtilanGol">Atılan Gol (A)</label>
+    <input asp-for="AtilanGol" type="number" min="0" />
+</div>
+<div class="alan">
+    <label asp-for="YenilenGol">Yenilen Gol (Y)</label>
+    <input asp-for="YenilenGol" type="number" min="0" />
+</div>
+<p class="ipucu alan--tam" style="margin:0">
+    Averaj ve puan alanları yok — onları veritabanı hesaplıyor.
+</p>

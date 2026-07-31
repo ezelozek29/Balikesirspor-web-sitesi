@@ -1,0 +1,36 @@
+@model List<Oyuncu>
+@{ ViewData["Title"] = "Oyuncular"; }
+
+<div class="yonetim-baslik">
+    <h1>Oyuncular</h1>
+    <a class="dugme dugme--kirmizi" asp-action="Ekle">+ Yeni Oyuncu</a>
+</div>
+
+<div class="kutu">
+    <table class="veri-tablo">
+        <thead><tr><th>No</th><th>Ad Soyad</th><th>Pozisyon</th><th>Yaş</th><th>Durum</th><th class="sag">İşlem</th></tr></thead>
+        <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td class="ipucu">@o.FormaNo</td>
+                <td style="color:#fff">@o.TamAd</td>
+                <td class="ipucu">@o.Pozisyon.Ad</td>
+                <td class="ipucu">@o.Yas</td>
+                <td>
+                    @if (o.Aktif) { <span class="rozet rozet--yesil">Kadroda</span> }
+                    else { <span class="rozet rozet--gri">Pasif</span> }
+                </td>
+                <td class="sag">
+                    <a class="mini" asp-action="Duzenle" asp-route-id="@o.Id">Düzenle</a>
+                    <form asp-action="Sil" asp-route-id="@o.Id" method="post" style="display:inline"
+                          data-onay="Bu oyuncu silinsin mi?">
+                        @Html.AntiForgeryToken()
+                        <button class="mini">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

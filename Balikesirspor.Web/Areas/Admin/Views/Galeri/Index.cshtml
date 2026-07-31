@@ -1,0 +1,36 @@
+@model List<GaleriOge>
+@{ ViewData["Title"] = "Galeri"; }
+
+<div class="yonetim-baslik">
+    <h1>Galeri</h1>
+    <a class="dugme dugme--kirmizi" asp-action="Ekle">+ Yeni Öğe</a>
+</div>
+
+<div class="kutu">
+    <table class="veri-tablo">
+        <thead><tr><th>Sıra</th><th>Başlık</th><th>Tür</th><th>Dosya</th><th>Eklenme</th><th class="sag">İşlem</th></tr></thead>
+        <tbody>
+        @foreach (var g in Model)
+        {
+            <tr>
+                <td class="ipucu">@g.SiraNo</td>
+                <td style="color:#fff">@g.Baslik</td>
+                <td>
+                    @if (g.Tur == GaleriTuru.Video) { <span class="rozet rozet--kirmizi">Video</span> }
+                    else { <span class="rozet rozet--gri">Foto</span> }
+                </td>
+                <td class="ipucu">@g.DosyaUrl</td>
+                <td class="ipucu">@g.EklenmeTarihi.ToString("dd.MM.yyyy")</td>
+                <td class="sag">
+                    <a class="mini" asp-action="Duzenle" asp-route-id="@g.Id">Düzenle</a>
+                    <form asp-action="Sil" asp-route-id="@g.Id" method="post" style="display:inline"
+                          data-onay="Bu öğe silinsin mi?">
+                        @Html.AntiForgeryToken()
+                        <button class="mini">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

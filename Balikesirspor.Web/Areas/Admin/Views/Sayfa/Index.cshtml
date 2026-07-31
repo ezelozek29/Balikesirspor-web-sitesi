@@ -1,0 +1,24 @@
+@model List<Sayfa>
+@{ ViewData["Title"] = "Sayfa Metinleri"; }
+
+<div class="yonetim-baslik"><h1>Sayfa Metinleri</h1></div>
+
+<div class="kutu">
+    <table class="veri-tablo">
+        <thead><tr><th>Başlık</th><th>Slug</th><th>Son Güncelleme</th><th class="sag">İşlem</th></tr></thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td style="color:#fff">@s.Baslik</td>
+                <td><code style="color:var(--kirmizi)">@s.Slug</code></td>
+                <td class="ipucu">@s.GuncellemeTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                <td class="sag"><a class="mini mini--dolu" asp-action="Duzenle" asp-route-id="@s.Id">Düzenle</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+<p class="ipucu" style="margin-top:1rem">
+    Slug, kodun sayfayı çağırdığı anahtardır (<code>SlugIleGetirAsync("kulup")</code>). Bu yüzden değiştirilemez.
+</p>

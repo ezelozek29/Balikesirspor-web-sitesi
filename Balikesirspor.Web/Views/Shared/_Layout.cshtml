@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Balıkesirspor</title>
+    <meta name="description" content="Balıkesirspor resmî web sitesi — haberler, kadro, fikstür, puan durumu ve iletişim." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+<header class="ust-bar">
+    <a class="logo" href="/#hero">
+        <span class="logo-isaret">BS</span>
+        <span class="logo-yazi">
+            <strong>BALIKESİRSPOR</strong>
+            <span>Kırmızı · Beyaz</span>
+        </span>
+    </a>
+
+    <nav>
+        <ul class="ana-menu">
+            <li><a href="/#kulup">Kulüp</a></li>
+            <li><a href="/#takim">Takım</a></li>
+            <li><a href="/#fikstur">Fikstür</a></li>
+            <li><a href="/#puan">Puan Durumu</a></li>
+            <li><a href="/#haberler">Haberler</a></li>
+            <li><a href="/#galeri">Galeri</a></li>
+            <li><a href="/#sponsorlar">Sponsorlar</a></li>
+            <li><a href="/#iletisim">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <a class="dugme dugme--kirmizi" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Yönetim</a>
+    <button class="menu-dugmesi" type="button" aria-label="Menü">☰</button>
+</header>
+
+<main>
+    @RenderBody()
+</main>
+
+<footer class="alt-bilgi">
+    <div class="kapsayici">
+        <div class="alt-izgara">
+            <div>
+                <a class="logo" href="/#hero" style="margin-bottom:1.2rem">
+                    <span class="logo-isaret">BS</span>
+                    <span class="logo-yazi">
+                        <strong>BALIKESİRSPOR</strong>
+                        <span>Kırmızı · Beyaz</span>
+                    </span>
+                </a>
+                <p>Balıkesir'in futbol sevdasını temsil eden kırmızı-beyazlı kulübün resmî web sitesi.</p>
+            </div>
+
+            <div>
+                <h4>Hızlı Bağlantılar</h4>
+                <ul>
+                    <li><a href="/#kulup">Kulüp</a></li>
+                    <li><a href="/#takim">Takım</a></li>
+                    <li><a href="/#fikstur">Fikstür</a></li>
+                    <li><a href="/#puan">Puan Durumu</a></li>
+                    <li><a href="/#haberler">Haberler</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Kulüp</h4>
+                <p>
+                    Gümüşçeşme Mah. Eski Kepsut Yolu<br />
+                    Balıkesirspor Tesisleri, Balıkesir<br />
+                    <a href="tel:+902662391235">0 (266) 239 12 35</a><br />
+                    <a href="mailto:info@balikesirspor.com.tr">info@balikesirspor.com.tr</a>
+                </p>
+                <p style="margin-top:1rem">
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" style="color:var(--kirmizi)">
+                        Yönetim Paneli →
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <div class="telif">
+            <span>© @DateTime.Now.Year Balıkesirspor Futbol Kulübü.</span>
+            <span>Staj projesi · ASP.NET Core MVC</span>
+        </div>
+    </div>
+</footer>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
